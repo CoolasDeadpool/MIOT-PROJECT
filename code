@@ -1,0 +1,42 @@
+// Push Button Pins
+const int redButton = D1;
+const int greenButton = D2;
+
+// LED Pins
+const int redLED = D5;
+const int greenLED = D6;
+
+void setup() {
+
+  pinMode(redButton, INPUT_PULLUP);
+  pinMode(greenButton, INPUT_PULLUP);
+
+  pinMode(redLED, OUTPUT);
+  pinMode(greenLED, OUTPUT);
+
+  digitalWrite(redLED, LOW);
+  digitalWrite(greenLED, LOW);
+}
+
+void loop() {
+
+  // Read button states
+  int redButtonState = digitalRead(redButton);
+  int greenButtonState = digitalRead(greenButton);
+
+  // Red LED control
+  if (redButtonState == LOW) {
+    digitalWrite(redLED, HIGH);
+  }
+  else {
+    digitalWrite(redLED, LOW);
+  }
+
+  // Green LED control
+  if (greenButtonState == LOW) {
+    digitalWrite(greenLED, HIGH);
+  }
+  else {
+    digitalWrite(greenLED, LOW);
+  }
+}
